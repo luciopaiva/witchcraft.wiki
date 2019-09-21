@@ -11,7 +11,7 @@ Witchcraft consists of three parts: the background script, the content script an
 
 ### The background script
 
-The background script is loaded only once per browser session. It starts running as soon as the extension is enabled and stays quiet, patiently waiting, listening for content scripts messages.
+The background script is loaded only once per browser session. It starts running as soon as the extension is enabled and stays quiet, patiently waiting, listening for content scripts messages. It also communicates with the HTTP server when needed to request scripts for pages that have just started being loaded.
 
 ### The content script
 
@@ -35,8 +35,14 @@ window.addEventListener("load", yourScriptsMainFunction);
 
 A content script is created not once per page, but once per frame. Usually, simple pages have just one frame, called the `top` frame. Check this example of Witchcraft running in `google.com`'s top frame:
 
-
+![](https://user-images.githubusercontent.com/6631859/65373709-aee5e900-dc78-11e9-95eb-a42593dccb6b.png)
 
 It is not uncommon, however, for pages to have sub-frames. When that is the case, Witchcraft needs to have a way to run inside of them as well, since the instance running in the top frame does not have access to sub-frames. The way this is done is by using the following property in `manifest.json`:
 
     "all_frames": true
+
+## The HTTP server
+
+Scripts files are stored in your file system, but a Chrome extension cannot have direct access to them due to security reasons. This means that the extension needs some way to get that job done. Since the extension is able to make HTTP requests, Witchcraft was modeled to use a local HTTP server to fetch scripts. Any http server would do, really, but the supported way of doing it with Witchcraft is using [a Chrome app](https://chrome.google.com/webstore/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb?hl=en) that runs a simple HTTP server. Witchcraft would ideally have its own Chrome app for that, but Google does not allow new Chrome apps to be created, so we need to rely on existing ones. Of course, another way of doing it would be to start your own local HTTP server using something in the lines of Python's simple HTTP server:
+
+    python -m SimpleHTTPServer 5743
