@@ -9,7 +9,7 @@
 
 Witchcraft consists of three main parts: the background script, the content script and the HTTP server.
 
-For the record, there's a fourth part: the pop-up script. Since it is not an essential part of the architecture, I am not going to cover it yet.
+For the record, there's a fourth part: the pop-up script. Since it is not an essential part of the architecture, I am not going to cover it here yet.
 
 ### The background script
 
